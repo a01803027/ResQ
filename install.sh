@@ -59,6 +59,10 @@ if [[ $mode == cuda && $flavor == cpu ]]; then echo 'No se detecta una GPU con c
 install_python() {
     local flavor=$1
     local torch="torch==2.7.1+$flavor" vision="torchvision==0.22.1+$flavor"
+    if [[ $flavor == cpu && $(uname -m) == aarch64 ]]; then
+        # El wheel oficial ARM64 de torchvision 0.22.1 no lleva sufijo +cpu.
+        vision="torchvision==0.22.1"
+    fi
     local wheels="$XDG_CACHE_HOME/wheels/$flavor"
     mkdir -p "$wheels"
     if ! "$PY" -c 'from importlib.metadata import version; import sys; sys.exit(not all(version(s.split("==")[0])==s.split("==")[1] for s in sys.argv[1:]))' "$torch" "$vision" 2>/dev/null; then
