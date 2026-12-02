@@ -5,6 +5,7 @@ npm_bin=$(command -v npm || true)
 export PATH="/usr/bin:/bin:/usr/local/bin"
 if [[ -n $npm_bin ]]; then PATH="$(dirname "$npm_bin"):$PATH"; fi
 if [[ -n $node_bin ]]; then PATH="$(dirname "$node_bin"):$PATH"; fi
+unset PIP_TARGET PIP_PREFIX PIP_USER PYTHONUSERBASE
 unset VIRTUAL_ENV PYTHONHOME PYTHONPATH AMENT_PREFIX_PATH COLCON_PREFIX_PATH CMAKE_PREFIX_PATH LD_LIBRARY_PATH ROS_PACKAGE_PATH COLCON_CURRENT_PREFIX AMENT_CURRENT_PREFIX
 unset COLCON_DEFAULTS_FILE COLCON_DEFAULTS_PATH
 export COLCON_HOME="$ROOT/.resq-local/colcon"

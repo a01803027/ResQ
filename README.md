@@ -77,3 +77,11 @@ ros2 topic info /camera/endo/compressed --verbose
 - `kauil_interface` contiene React, recursos, lockfile y los fuentes opcionales de Tauri. Para abrir la aplicación web basta el navegador.
 - `docs/` conserva las notas y pruebas históricas de integración. Los comandos de esta página corresponden a la instalación actual. Los antiguos archivos de requisitos CUDA documentan el entorno original de la ASUS.
 - Git excluye entornos, cachés, respaldos locales, registros, capturas ROS y productos de compilación. Cada clon genera sus propios archivos.
+
+### Auditoría del árbol original
+
+La mayor parte de los 8,9 GiB originales correspondía a `.venv` (8,5 GiB). También había copias generadas de los paquetes ROS y del modelo en `ros2_ws/install`, de los recursos de React en `dist` y dependencias en `node_modules`. Los marcadores vacíos de los paquetes ament y las pruebas de plantilla repetidas se conservan en cada paquete.
+
+`server_bridge` tenía un repositorio anidado con modificaciones locales. El repositorio principal incorpora los archivos de trabajo, incluidos esos cambios. En la ASUS se conservan los metadatos Git originales en `.resq-local/server_bridge.git`, fuera del contenido versionado. Los prefijos absolutos de colcon y de Python se regeneran al instalar. El checkpoint conserva como metadato una ruta del entrenamiento en Colab. La ejecución resuelve los pesos que se entregan con el paquete.
+
+La revisión de los archivos seleccionados buscó claves privadas, tokens conocidos y credenciales incrustadas en URLs. Queda por acordar con el equipo la licencia de distribución del modelo y de los paquetes que todavía indican `TODO` en su manifiesto.
