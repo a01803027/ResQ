@@ -28,9 +28,9 @@ Elige una carpeta donde tu cuenta tenga permiso de escritura. El nombre y la ubi
   ```
 
 - Instala Node.js con npm, con una versión compatible con Vite 7. La ASUS usa Node 24. Las versiones mínimas admitidas de las series 20 y 22 son 20.19 y 22.12, respectivamente. Asegúrate de que `node` y `npm` estén en tu PATH antes de ejecutar el instalador.
-- Python obtiene pip de `python3.12-venv`. El instalador crea `.venv` con acceso a los paquetes de Ubuntu y ROS. Reconstruye el entorno ROS desde Jazzy y los dos paquetes de este clon.
+- Python obtiene pip de `python3.12-venv`. El instalador crea `.venv` con acceso a los paquetes de Ubuntu y ROS. Reconstruye el entorno ROS desde Jazzy y los paquetes de este clon.
 - Con GPU NVIDIA, el instalador comprueba el controlador, selecciona los wheels oficiales de PyTorch 2.7.1 y torchvision 0.22.1 y prueba NMS y una inferencia real con el modelo. Usa cu118 en la GTX 1050 de la ASUS y cu128 para capacidades de cómputo 10 o mayores. Si la selección automática falla, prueba CPU e informa del resultado. Puedes usar `./install.sh --cpu` o exigir validación CUDA con `./install.sh --cuda`. El controlador NVIDIA es responsabilidad de quien administra el equipo. [Wheels oficiales](https://pytorch.org/get-started/previous-versions/)
-- npm instala desde `kauil_interface/package-lock.json`. El instalador comprueba las dependencias reutilizables y compila React. Colcon compila los paquetes de cámara/detección y puente sin iniciar nodos. La validación del modelo usa una imagen en memoria. El informe con el dispositivo efectivo queda en `.venv/hazmat-validation.json`.
+- npm instala desde `kauil_interface/package-lock.json`. El instalador comprueba las dependencias reutilizables y compila React. Colcon compila los tres paquetes del workspace. Compilar el paquete del brazo instala sus ejecutables sin iniciarlos. La validación del modelo usa una imagen en memoria. El informe con el dispositivo efectivo queda en `.venv/hazmat-validation.json`.
 
 ## Uso
 

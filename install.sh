@@ -74,19 +74,20 @@ if ! install_python "$flavor"; then
     install_python cpu
 fi
 "$PY" -m pip check
-# Construir sólo los dos paquetes que necesita la interfaz. El overlay se genera
+# Compilar los paquetes del workspace sin ejecutar sus nodos. El overlay se genera
 # a partir de Jazzy; local_setup evita encadenar otro workspace del usuario.
 ws="$ROOT/ros2_ws"
-fingerprint=$(find ros2_ws/src/{resQ_cem,server_bridge} -type f \
+fingerprint=$(find ros2_ws/src/{resQ_cem,server_bridge,kahuil_arm_controller} -type f \
     \( -name '*.py' -o -name '*.pt' -o -name 'package.xml' -o -name 'setup.cfg' -o -path '*/resource/*' \) \
     -print0 | LC_ALL=C sort -z | xargs -0 sha256sum | sha256sum)
 marker="$ROOT/.resq-local/workspace.sha256"
 if [[ ! -r $marker || $(cat "$marker") != "$fingerprint" || ! -f "$ws/install/local_setup.bash" \
       || ! -x "$ws/install/server_bridge/lib/server_bridge/server_bridge" \
+      || ! -x "$ws/install/kahuil_arm_controller/lib/kahuil_arm_controller/arm_controller" \
       || ! -x "$ws/install/resQ_cem/lib/resQ_cem/cam_publisher" \
       || ! -f "$ws/install/resQ_cem/share/resQ_cem/weights/best.pt" ]]; then
-    "$PY" -m colcon --log-base "$ROOT/logs/colcon" build --base-paths "$ws/src/resQ_cem" "$ws/src/server_bridge" \
-        --build-base "$ws/build" --install-base "$ws/install" --packages-select resQ_cem server_bridge
+    "$PY" -m colcon --log-base "$ROOT/logs/colcon" build --base-paths "$ws/src" \
+        --build-base "$ws/build" --install-base "$ws/install" --packages-select resQ_cem server_bridge kahuil_arm_controller
     echo "$fingerprint" > "$marker"
 else
     echo 'Workspace ROS ya compilado.'
