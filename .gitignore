@@ -31,3 +31,8 @@ src-tauri/gen/
 *~
 backup/
 backups/
+.npmrc
+.pypirc
+.netrc
+id_rsa
+id_ed25519

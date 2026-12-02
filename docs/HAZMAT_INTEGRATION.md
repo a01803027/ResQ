@@ -1,5 +1,7 @@
 # Integración HAZMAT — 2026-11-12
 
+Registro histórico de la ASUS. Para instalar o arrancar el sistema actual, consulta la [guía del repositorio](../README.md).
+
 Recorrido: cámara existente `/camera/endo/compressed` →
 `hazmat_detection_node` (YOLO, CUDA) → `/detection/hazmat/compressed`
 (`sensor_msgs/msg/CompressedImage`, JPEG con recorte y etiqueta) → FastAPI

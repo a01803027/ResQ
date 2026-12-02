@@ -6,6 +6,8 @@ export PATH="/usr/bin:/bin:/usr/local/bin"
 if [[ -n $npm_bin ]]; then PATH="$(dirname "$npm_bin"):$PATH"; fi
 if [[ -n $node_bin ]]; then PATH="$(dirname "$node_bin"):$PATH"; fi
 unset VIRTUAL_ENV PYTHONHOME PYTHONPATH AMENT_PREFIX_PATH COLCON_PREFIX_PATH CMAKE_PREFIX_PATH LD_LIBRARY_PATH ROS_PACKAGE_PATH COLCON_CURRENT_PREFIX AMENT_CURRENT_PREFIX
+unset COLCON_DEFAULTS_FILE COLCON_DEFAULTS_PATH
+export COLCON_HOME="$ROOT/.resq-local/colcon"
 export PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1
 export ROS_HOME="$ROOT/logs/ros" ROS_LOG_DIR="$ROOT/logs/ros"
 export XDG_CACHE_HOME="$ROOT/.resq-local/cache" TMPDIR="$ROOT/.resq-local/tmp"

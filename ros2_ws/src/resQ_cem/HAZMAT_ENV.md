@@ -1,5 +1,7 @@
 # Entorno HAZMAT de Kauil
 
+Registro histórico de la ASUS. Para instalar o arrancar el sistema actual, consulta la [guía del repositorio](../../../README.md).
+
 Preparación para Ubuntu 24.04, ROS 2 Jazzy y Python 3.12. Las bibliotecas ROS,
 CvBridge y NumPy se obtienen del sistema mediante un entorno con
 `--system-site-packages`. No se modifica el entorno de Ubuntu.

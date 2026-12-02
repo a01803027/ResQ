@@ -1,4 +1,5 @@
 """Prueba aislada de imports, CUDA y best.pt; no inicia ROS ni abre cámaras."""
+import hashlib
 import os
 from pathlib import Path
 import sys
@@ -59,7 +60,6 @@ decoded = bridge.compressed_imgmsg_to_cv2(compressed, 'bgr8')
 assert decoded.shape == image.shape
 
 model_path = find_model()
-import hashlib
 assert hashlib.sha256(model_path.read_bytes()).hexdigest() == '35d01753d0024248a8c9838c20ce83a8acb5fa104c54714769539112402ccf6c'
 model = YOLO(str(model_path))
 names_before = dict(model.names)

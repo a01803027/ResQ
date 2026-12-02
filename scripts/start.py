@@ -110,7 +110,7 @@ async def verify_raw():
     import numpy as np
     from websockets.asyncio.client import connect
     async with asyncio.timeout(12):
-        async with connect(f'ws://127.0.0.1:{API_PORT}/ws/connection/img/raw', max_size=16<<20) as ws:
+        async with connect(f'ws://127.0.0.1:{API_PORT}/ws/connection/img/raw', max_size=16 * 1024 * 1024) as ws:
             message = json.loads(await ws.recv())
             frame = cv2.imdecode(np.frombuffer(base64.b64decode(message['data'], validate=True), np.uint8), 1)
             if message['type'] != 'image_raw' or frame is None:

@@ -14,8 +14,9 @@ esac
 source /etc/os-release
 [[ $ID == ubuntu && $VERSION_ID == 24.04 ]] || { echo 'Se requiere Ubuntu 24.04.' >&2; exit 1; }
 source scripts/environment.sh
+export PIP_DEFAULT_TIMEOUT=${PIP_DEFAULT_TIMEOUT:-90}
 exec 8>"$ROOT/.resq-local/install.lock"
-flock -n 8 || { echo 'Otra instalación está en curso.' >&2; exit 1; }
+flock -n 8 || { echo 'El proyecto está en uso por start.sh u otra instalación.' >&2; exit 1; }
 missing=()
 for spec in 'git git' 'node Node.js' 'npm npm' 'colcon python3-colcon-common-extensions' 'fuser psmisc'; do
     read -r program package <<< "$spec"
@@ -76,8 +77,20 @@ fi
 # Construir sólo los dos paquetes que necesita la interfaz. El overlay se genera
 # a partir de Jazzy; local_setup evita encadenar otro workspace del usuario.
 ws="$ROOT/ros2_ws"
-"$PY" -m colcon --log-base "$ROOT/logs/colcon" build --base-paths "$ws/src/resQ_cem" "$ws/src/server_bridge" \
-    --build-base "$ws/build" --install-base "$ws/install" --packages-select resQ_cem server_bridge
+fingerprint=$(find ros2_ws/src/{resQ_cem,server_bridge} -type f \
+    \( -name '*.py' -o -name '*.pt' -o -name 'package.xml' -o -name 'setup.cfg' -o -path '*/resource/*' \) \
+    -print0 | LC_ALL=C sort -z | xargs -0 sha256sum | sha256sum)
+marker="$ROOT/.resq-local/workspace.sha256"
+if [[ ! -r $marker || $(cat "$marker") != "$fingerprint" || ! -f "$ws/install/local_setup.bash" \
+      || ! -x "$ws/install/server_bridge/lib/server_bridge/server_bridge" \
+      || ! -x "$ws/install/resQ_cem/lib/resQ_cem/cam_publisher" \
+      || ! -f "$ws/install/resQ_cem/share/resQ_cem/weights/best.pt" ]]; then
+    "$PY" -m colcon --log-base "$ROOT/logs/colcon" build --base-paths "$ws/src/resQ_cem" "$ws/src/server_bridge" \
+        --build-base "$ws/build" --install-base "$ws/install" --packages-select resQ_cem server_bridge
+    echo "$fingerprint" > "$marker"
+else
+    echo 'Workspace ROS ya compilado.'
+fi
 source "$ws/install/local_setup.bash"
 device=cpu
 if [[ $flavor != cpu ]]; then device=cuda:0; fi

@@ -1,5 +1,7 @@
 # QR en Kauil / resq — 2026-11-13
 
+Registro histórico de la ASUS. Para instalar o arrancar el sistema actual, consulta la [guía del repositorio](../README.md).
+
 ## Qué se reutilizó y qué se añadió
 
 No había un detector QR en los fuentes de los paquetes de `~/resq`. Ya existían
