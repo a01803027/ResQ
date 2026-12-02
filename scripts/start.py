@@ -58,7 +58,8 @@ def need_camera(index):
     if users.returncode not in (0, 1) or (users.returncode and users.stderr.strip()):
         raise RuntimeError(f'Error comprobando {device}: {users.stderr.strip()}')
     # Reutilizar sólo el publicador local del dispositivo elegido.
-    if len(publishers) == 1 and publishers[0].node_name == 'webcam_publisher':
+    if (len(publishers) == 1 and publishers[0].node_name == 'webcam_publisher'
+            and publishers[0].topic_type == 'sensor_msgs/msg/CompressedImage'):
         for pid in users.stdout.split():
             try:
                 args = Path('/proc', pid, 'cmdline').read_bytes().split(b'\0')
@@ -136,9 +137,13 @@ def main():
     group.add_argument('--no-camera', action='store_true', help='Inicia sólo la interfaz y el puente.')
     options = parser.parse_args()
     children = {}
-    check_port(API_PORT)
-    check_port(WEB_PORT)
-    with socket.socket(socket.AF_UNIX) as lock:
+    with socket.socket(socket.AF_UNIX) as session, socket.socket(socket.AF_UNIX) as lock:
+        try:
+            session.bind(f'\0resq-web-127.0.0.1-{API_PORT}')
+        except OSError as exc:
+            raise RuntimeError('Ya hay una sesión de start.sh en ese puerto.') from exc
+        check_port(API_PORT)
+        check_port(WEB_PORT)
         if not options.no_camera:
             try:
                 lock.bind(f'\0resq-camera-{options.camera}')
