@@ -13,6 +13,7 @@ Permite ver una cámara y detectar señales de materiales peligrosos (HAZMAT) de
 | ↳ `src/kahuil_arm_controller` | Control del brazo, todavía en desarrollo. |
 | `kauil_interface` | Interfaz visual React. |
 | `docs` | Documentación y detalles técnicos. |
+| `codigosdeale` | Ejemplos originales de Ale: QR y YOLO, conservados aparte del sistema principal. |
 
 ## 📦 ¿Qué necesito?
 
